@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "created": "2026-11-20",
+    "title": "How do I fix a Flask 404 on a POST route?",
+    "author": "arslan",
+    "category": "Python",
+    "body": "My form posts to /add but Flask returns 404. The route is defined with methods=['POST']. What am I missing?",
+    "status": "open",
+    "votes": 5,
+    "replies": [
+      {
+        "author": "hamza",
+        "body": "Check the form action URL matches the route exactly, including any trailing slash.",
+        "created": "2026-11-21"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "created": "2026-11-20",
+    "title": "Best way to paginate a large SQL query?",
+    "author": "moeed",
+    "category": "Databases",
+    "body": "I have a table with 2M rows. LIMIT/OFFSET gets slow past page 1000. Is keyset pagination the right fix?",
+    "status": "solved",
+    "votes": 12,
+    "replies": [
+      {
+        "author": "arslan",
+        "body": "Yes — keyset pagination (WHERE id > last_seen ORDER BY id LIMIT n) stays fast at any depth.",
+        "created": "2026-11-22"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "created": "2026-11-20",
+    "title": "Docker build is slow — how do I cache pip installs?",
+    "author": "arslan",
+    "category": "DevOps",
+    "body": "Every code change re-runs pip install. How do I structure the Dockerfile so dependencies are cached?",
+    "status": "open",
+    "votes": 8,
+    "replies": []
+  }
+]

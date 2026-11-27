@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>{{ post.title }}</h2>
+  <p><span class="badge {{ 'green' if post.status == 'solved' else 'amber' }}">{{ post.status }}</span>
+  <span class="badge indigo">{{ post.category }}</span>
+  by <strong>{{ post.author }}</strong> &middot; {{ post.votes }} vote(s) &middot; posted {{ post.created }}</p>
+  <p>{{ post.body }}</p>
+  <div class="btn-row">
+    <form class="inline" method="post" action="{{ url_for('vote', record_id=post.id) }}">
+      <button class="btn small" type="submit">+1 Vote</button>
+    </form>
+    {% if post.status != 'solved' %}
+    <form class="inline" method="post" action="{{ url_for('solve', record_id=post.id) }}">
+      <button class="btn small secondary" type="submit">Mark solved</button>
+    </form>
+    {% endif %}
+    <a class="btn small secondary" href="{{ url_for('index') }}">Back to questions</a>
+  </div>
+</div>
+<div class="card">
+  <h2>Replies ({{ post.replies|length }})</h2>
+  {% if post.replies %}
+  <ul>
+    {% for reply in post.replies %}
+    <li><strong>{{ reply.author }}</strong> ({{ reply.created }}): {{ reply.body }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No replies yet. Be the first to help.</p>
+  {% endif %}
+  <h3>Add a reply</h3>
+  <form method="post" action="{{ url_for('reply', record_id=post.id) }}">
+    <div class="form-row">
+      <div class="field"><label for="author">Your name</label><input type="text" id="author" name="author" required></div>
+      <div class="field"><label for="body">Reply</label><textarea id="body" name="body" rows="2" required></textarea></div>
+    </div>
+    <button class="btn" type="submit">Post reply</button>
+  </form>
+</div>
+{% endblock %}
